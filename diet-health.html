@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>饮食健康 - 吃出健康，享受美好生活</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4CAF50;
+            --primary-light: #81C784;
+            --primary-dark: #388E3C;
+            --primary-bg: #E8F5E9;
+            --accent: #FF9800;
+            --text: #333;
+            --text-light: #666;
+            --white: #fff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: #f9fbf9;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Hero 区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 50%, #A5D6A7 100%);
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🥗";
+            position: absolute;
+            font-size: 12rem;
+            opacity: 0.08;
+            top: 10%;
+            right: 5%;
+            transform: rotate(15deg);
+        }
+
+        .hero::after {
+            content: "🍎";
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.08;
+            bottom: 10%;
+            left: 5%;
+            transform: rotate(-15deg);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* 知识卡片 */
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .knowledge-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary-light);
+        }
+
+        .knowledge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .knowledge-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .knowledge-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .knowledge-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .knowledge-card ul {
+            margin-top: 0.75rem;
+            padding-left: 1.2rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .knowledge-card li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* BMI 计算器 */
+        .bmi-section {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #fff 100%);
+        }
+
+        .bmi-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .bmi-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .bmi-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .bmi-result.show {
+            display: block;
+        }
+
+        .bmi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .bmi-status {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .bmi-advice {
+            margin-top: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .bmi-info {
+            color: var(--text-light);
+        }
+
+        .bmi-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .bmi-info p {
+            margin-bottom: 1rem;
+        }
+
+        .bmi-scale {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-top: 1.5rem;
+        }
+
+        .bmi-scale h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .scale-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .scale-item:last-child {
+            border-bottom: none;
+        }
+
+        /* 食谱推荐 */
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .recipe-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .recipe-header {
+            padding: 1.5rem;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .recipe-card:nth-child(1) .recipe-header {
+            background: linear-gradient(135deg, #FFB74D, #FF9800);
+        }
+
+        .recipe-card:nth-child(2) .recipe-header {
+            background: linear-gradient(135deg, #81C784, #4CAF50);
+        }
+
+        .recipe-card:nth-child(3) .recipe-header {
+            background: linear-gradient(135deg, #64B5F6, #2196F3);
+        }
+
+        .recipe-header .meal-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .recipe-body {
+            padding: 1.5rem;
+        }
+
+        .recipe-body h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .recipe-body ul {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-body li {
+            padding: 0.4rem 0;
+            color: var(--text-light);
+            border-bottom: 1px dashed #eee;
+        }
+
+        .recipe-body li::before {
+            content: "✓ ";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .recipe-tips {
+            background: var(--primary-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer .disclaimer {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 1rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+
+            .bmi-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .bmi-form,
+            .bmi-info {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span>🥗</span>
+                <span>饮食健康</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#knowledge">健康知识</a></li>
+                <li><a href="#bmi">BMI 计算</a></li>
+                <li><a href="#recipes">健康食谱</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>吃出健康，享受美好生活</h1>
+            <p>均衡饮食是健康生活的基石。了解营养知识，养成良好饮食习惯，让身体充满活力！</p>
+            <a href="#knowledge" class="btn">开始探索</a>
+        </div>
+    </section>
+
+    <!-- 健康饮食知识科普 -->
+    <section class="section" id="knowledge">
+        <div class="container">
+            <div class="section-title">
+                <h2>健康饮食知识科普</h2>
+                <p>掌握这些基础知识，让每一餐都更健康</p>
+            </div>
+            <div class="knowledge-grid">
+                <div class="knowledge-card">
+                    <div class="icon">⚖️</div>
+                    <h3>均衡膳食</h3>
+                    <p>每天摄入多种类食物，保证营养全面。建议做到：</p>
+                    <ul>
+                        <li>食物多样，谷类为主</li>
+                        <li>荤素搭配，粗细结合</li>
+                        <li>餐餐有蔬菜，天天有水果</li>
+                    </ul>
+                </div>
+                <div class="knowledge-card">
+                    <div class="icon">🥑</div>
+                    <h3>营养素认知</h3>
+                    <p>人体必需的六大营养素包括：</p>
+                    <ul>
+                        <li><strong>蛋白质</strong>：构建和修复组织</li>
+                        <li><strong>碳水化合物</strong>：主要能量来源</li>
+                        <li><strong>脂肪</strong>：提供能量和必需脂肪酸</li>
+                        <li><strong>维生素、矿物质、水</strong></li>
+                    </ul>
+                </div>
+                <div class="knowledge-card">
+                    <div class="icon">🍽️</div>
+                    <h3>健康饮食习惯</h3>
+                    <p>良好的饮食习惯比单一食物更重要：</p>
+                    <ul>
+                        <li>规律三餐，定时定量</li>
+                        <li>少油少盐少糖</li>
+                        <li>细嚼慢咽，七分饱</li>
+                        <li>足量饮水，每天 1500-1700ml</li>
+                    </ul>
+                </div>
+                <div class="knowledge-card">
+                    <div class="icon">❌</div>
+                    <h3>常见饮食误区</h3>
+                    <p>避开这些误区，饮食更科学：</p>
+                    <ul>
+                        <li>不吃早餐并不能减肥</li>
+                        <li>水果不能代替蔬菜</li>
+                        <li>过度节食会损害代谢</li>
+                        <li>保健品不能替代均衡饮食</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI 计算器 -->
+    <section class="section bmi-section" id="bmi">
+        <div class="container">
+            <div class="section-title">
+                <h2>BMI 健康指数计算器</h2>
+                <p>快速了解你的体重是否在健康范围内</p>
+            </div>
+            <div class="bmi-container">
+                <div class="bmi-form">
+                    <div class="form-group">
+                        <label for="height">身高（厘米 cm）</label>
+                        <input type="number" id="height" placeholder="例如：170" min="1" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">体重（千克 kg）</label>
+                        <input type="number" id="weight" placeholder="例如：65" min="1" step="0.1">
+                    </div>
+                    <button class="btn" onclick="calculateBMI()" style="width: 100%;">计算 BMI</button>
+                    <div class="bmi-result" id="bmiResult">
+                        <div class="bmi-value" id="bmiValue">--</div>
+                        <div class="bmi-status" id="bmiStatus">--</div>
+                        <div class="bmi-advice" id="bmiAdvice">--</div>
+                    </div>
+                </div>
+                <div class="bmi-info">
+                    <h3>什么是 BMI？</h3>
+                    <p>BMI（Body Mass Index，身体质量指数）是国际上常用的衡量人体胖瘦程度以及是否健康的一个标准。</p>
+                    <p>计算公式：BMI = 体重（kg）÷ 身高²（m²）</p>
+                    <div class="bmi-scale">
+                        <h4>BMI 参考标准（中国成人）</h4>
+                        <div class="scale-item">
+                            <span>体重过低</span>
+                            <span>&lt; 18.5</span>
+                        </div>
+                        <div class="scale-item">
+                            <span>正常范围</span>
+                            <span>18.5 - 23.9</span>
+                        </div>
+                        <div class="scale-item">
+                            <span>超重</span>
+                            <span>24.0 - 27.9</span>
+                        </div>
+                        <div class="scale-item">
+                            <span>肥胖</span>
+                            <span>≥ 28.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 健康食谱推荐 -->
+    <section class="section" id="recipes">
+        <div class="container">
+            <div class="section-title">
+                <h2>健康食谱推荐</h2>
+                <p>一日三餐合理搭配，营养均衡又美味</p>
+            </div>
+            <div class="recipes-grid">
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="meal-icon">🌅</div>
+                        <h3>活力早餐</h3>
+                    </div>
+                    <div class="recipe-body">
+                        <h4>推荐搭配</h4>
+                        <ul>
+                            <li>全麦面包 2 片</li>
+                            <li>水煮蛋 1 个</li>
+                            <li>牛奶或豆浆 1 杯</li>
+                            <li>小番茄或黄瓜若干</li>
+                        </ul>
+                        <div class="recipe-tips">
+                            <strong>营养要点：</strong>早餐提供一天所需能量的 25%-30%，应包含优质蛋白质和适量碳水化合物。
+                        </div>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="meal-icon">☀️</div>
+                        <h3>均衡午餐</h3>
+                    </div>
+                    <div class="recipe-body">
+                        <h4>推荐搭配</h4>
+                        <ul>
+                            <li>糙米饭或杂粮饭 1 碗</li>
+                            <li>清蒸鱼或鸡胸肉</li>
+                            <li>蒜蓉西兰花</li>
+                            <li>紫菜蛋花汤</li>
+                        </ul>
+                        <div class="recipe-tips">
+                            <strong>营养要点：</strong>午餐应吃饱吃好，注意荤素搭配，蔬菜应占餐盘的一半。
+                        </div>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="meal-icon">🌙</div>
+                        <h3>清淡晚餐</h3>
+                    </div>
+                    <div class="recipe-body">
+                        <h4>推荐搭配</h4>
+                        <ul>
+                            <li>小米粥或燕麦粥 1 碗</li>
+                            <li>豆腐或少量瘦肉</li>
+                            <li>凉拌菠菜</li>
+                            <li>蒸南瓜或红薯</li>
+                        </ul>
+                        <div class="recipe-tips">
+                            <strong>营养要点：</strong>晚餐宜清淡、少油腻，七分饱即可，避免睡前 2-3 小时进食。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>© 2026 饮食健康小站 | 吃出健康，享受生活</p>
+            <p class="disclaimer">温馨提示：本站内容仅供健康科普参考，具体饮食建议请咨询专业医生或营养师。</p>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // 点击导航链接后关闭移动端菜单
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        // BMI 计算
+        function calculateBMI() {
+            const heightInput = document.getElementById('height');
+            const weightInput = document.getElementById('weight');
+            const resultDiv = document.getElementById('bmiResult');
+            const bmiValueDiv = document.getElementById('bmiValue');
+            const bmiStatusDiv = document.getElementById('bmiStatus');
+            const bmiAdviceDiv = document.getElementById('bmiAdvice');
+
+            const heightCm = parseFloat(heightInput.value);
+            const weightKg = parseFloat(weightInput.value);
+
+            // 输入验证
+            if (isNaN(heightCm) || isNaN(weightKg) || heightCm <= 0 || weightKg <= 0) {
+                alert('请输入有效的身高和体重数值！');
+                resultDiv.classList.remove('show');
+                return;
+            }
+
+            if (heightCm > 300 || weightKg > 500) {
+                alert('请输入合理的身高和体重数值！');
+                resultDiv.classList.remove('show');
+                return;
+            }
+
+            // 计算 BMI
+            const heightM = heightCm / 100;
+            const bmi = weightKg / (heightM * heightM);
+            const bmiFormatted = bmi.toFixed(1);
+
+            // 判断状态
+            let status = '';
+            let advice = '';
+            let color = '';
+
+            if (bmi < 18.5) {
+                status = '体重过低';
+                advice = '建议适当增加营养摄入，多吃富含蛋白质和健康脂肪的食物，配合适量运动增强体质。';
+                color = '#2196F3';
+            } else if (bmi < 24) {
+                status = '体重正常';
+                advice = '太棒了！请继续保持均衡饮食和规律运动，维持健康体重。';
+                color = '#4CAF50';
+            } else if (bmi < 28) {
+                status = '超重';
+                advice = '建议控制热量摄入，减少高糖高脂食物，增加蔬菜和粗粮，并保持每周至少 150 分钟中等强度运动。';
+                color = '#FF9800';
+            } else {
+                status = '肥胖';
+                advice = '建议咨询医生或营养师制定科学的减重计划，从饮食控制和运动两方面入手。';
+                color = '#F44336';
+            }
+
+            // 显示结果
+            bmiValueDiv.textContent = bmiFormatted;
+            bmiValueDiv.style.color = color;
+            bmiStatusDiv.textContent = status;
+            bmiStatusDiv.style.color = color;
+            bmiAdviceDiv.textContent = advice;
+
+            resultDiv.classList.add('show');
+        }
+
+        // 回车键触发计算
+        document.getElementById('weight').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculateBMI();
+            }
+        });
+
+        document.getElementById('height').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('weight').focus();
+            }
+        });
+    </script>
+</body>
+</html>
